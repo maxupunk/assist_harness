@@ -32,6 +32,9 @@ _SINONIMOS = {
 }
 
 
+_PALAVRAS_FAIXA = frozenset({"today", "yesterday", "week", "last_week", "month", "last_month", "year"})
+
+
 class PeriodoInvalido(ValueError):
     """Expressão de data que não foi possível interpretar."""
 
@@ -121,8 +124,10 @@ def _como_faixa(texto: str, agora: datetime) -> Intervalo | None:
 def resolver_intervalo(inicio: str | None, fim: str | None, agora: datetime) -> Intervalo:
     """Resolve o par (inicio, fim) informado pela IA num intervalo concreto.
 
-    - Só ``inicio``: uma faixa ("ontem", "month", "2026-12-01") vale inteira;
-      um deslocamento ("-7d") vai até agora.
+    - Só ``inicio``: palavras-chave de faixa ("yesterday", "last_month", "week")
+      valem inteiras; datas ("2026-12-01") e deslocamentos ("-7d") vão até
+      agora — é o que os modelos querem dizer quando omitem o fim. Para um dia
+      único, informe o mesmo dia em ``fim``.
     - ``fim`` é inclusivo para datas ("2026-12-03" inclui o dia 3).
     - O fim nunca passa de ``agora``.
     """
@@ -135,8 +140,7 @@ def resolver_intervalo(inicio: str | None, fim: str | None, agora: datetime) -> 
             raise PeriodoInvalido(f"end '{fim}' invalid; use {FORMATO_AJUDA}")
         termino = faixa_fim.fim
     else:
-        e_ponto = _RELATIVO.match(_normalizar(inicio or "")) is not None
-        termino = agora if e_ponto else faixa_ini.fim
+        termino = faixa_ini.fim if _normalizar(inicio or "today") in _PALAVRAS_FAIXA else agora
     termino = min(termino, agora)
     if termino <= faixa_ini.inicio:
         raise PeriodoInvalido("end must be after start")

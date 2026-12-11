@@ -59,7 +59,9 @@ class Especificacao:
 
 
 _INICIO = Parametro("start", TipoParametro.TEXTO, f"Start: {FORMATO_AJUDA}")
-_FIM = Parametro("end", TipoParametro.TEXTO, "End (inclusive), same formats; default: end of start range or now")
+_FIM = Parametro(
+    "end", TipoParametro.TEXTO, "End, inclusive. Omit = until now (keywords keep their own range). One day: end=start"
+)
 _GRUPO = Parametro(
     "group",
     TipoParametro.OPCAO,
