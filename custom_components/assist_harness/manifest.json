@@ -1,0 +1,25 @@
+{
+  "domain": "assist_harness",
+  "name": "Assist Harness",
+  "after_dependencies": [
+    "ai_task",
+    "energy",
+    "history",
+    "logbook"
+  ],
+  "codeowners": [
+    "@maxupunk"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "llm",
+    "recorder"
+  ],
+  "documentation": "https://github.com/maxupunk/assist_harness",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/maxupunk/assist_harness/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Assist Harness",
+        "description": "History, statistics, energy and logbook tools for Assist, with compact answers to spend few tokens. They cover entities exposed to Assist.",
+        "data": {
+          "tools": "Tools"
+        },
+        "data_description": {
+          "tools": "Turn off the ones you don't use to save tokens."
+        },
+        "sections": {
+          "decision_ai": {
+            "name": "Decision AI (optional)",
+            "description": "A cheap model via AI Task that picks tools and summarizes large results. Leave the entity empty to skip it.",
+            "data": {
+              "decision_entity": "AI Task entity",
+              "mode": "Mode",
+              "summarize": "Summarize large results",
+              "disambiguate": "Disambiguate entity names"
+            },
+            "data_description": {
+              "decision_entity": "Prefer a fast model (e.g. Gemini Flash Lite).",
+              "mode": "Direct: 5 tools. Routed: a single tool for the main model (fewer tokens per turn). Both: both.",
+              "summarize": "In routed mode, condenses answers above the limit before returning to the main model.",
+              "disambiguate": "When a name matches several entities, the AI picks one instead of returning the list."
+            }
+          },
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "max_rows": "Max rows per answer",
+              "decimals": "Decimals",
+              "cache_seconds": "Answer cache",
+              "summarize_over_tokens": "Summarize above (tokens)"
+            },
+            "data_description": {
+              "max_rows": "Above this the grouping coarsens automatically (day → week → month).",
+              "cache_seconds": "Repeated questions don't re-query the database. 0 disables."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "sem_ferramentas": "Choose at least one tool.",
+      "ia_obrigatoria": "Routed mode, summaries and disambiguation need an AI Task entity."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assist Harness",
+        "description": "History, statistics, energy and logbook tools for Assist, with compact answers to spend few tokens. They cover entities exposed to Assist.",
+        "data": {
+          "tools": "Tools"
+        },
+        "data_description": {
+          "tools": "Turn off the ones you don't use to save tokens."
+        },
+        "sections": {
+          "decision_ai": {
+            "name": "Decision AI (optional)",
+            "description": "A cheap model via AI Task that picks tools and summarizes large results. Leave the entity empty to skip it.",
+            "data": {
+              "decision_entity": "AI Task entity",
+              "mode": "Mode",
+              "summarize": "Summarize large results",
+              "disambiguate": "Disambiguate entity names"
+            },
+            "data_description": {
+              "decision_entity": "Prefer a fast model (e.g. Gemini Flash Lite).",
+              "mode": "Direct: 5 tools. Routed: a single tool for the main model (fewer tokens per turn). Both: both.",
+              "summarize": "In routed mode, condenses answers above the limit before returning to the main model.",
+              "disambiguate": "When a name matches several entities, the AI picks one instead of returning the list."
+            }
+          },
+          "advanced": {
+            "name": "Advanced",
+            "data": {
+              "max_rows": "Max rows per answer",
+              "decimals": "Decimals",
+              "cache_seconds": "Answer cache",
+              "summarize_over_tokens": "Summarize above (tokens)"
+            },
+            "data_description": {
+              "max_rows": "Above this the grouping coarsens automatically (day → week → month).",
+              "cache_seconds": "Repeated questions don't re-query the database. 0 disables."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "sem_ferramentas": "Choose at least one tool.",
+      "ia_obrigatoria": "Routed mode, summaries and disambiguation need an AI Task entity."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "direct": "Direct",
+        "routed": "Routed (decision AI)",
+        "both": "Both"
+      }
+    },
+    "tools": {
+      "options": {
+        "find": "Find entities",
+        "energy": "Energy (dashboard)",
+        "stats": "Sensor statistics",
+        "history": "State history",
+        "logbook": "Logbook"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tool_calls": {
+        "name": "Tool calls"
+      },
+      "tokens_delivered": {
+        "name": "Tokens delivered"
+      },
+      "decision_calls": {
+        "name": "Decision AI calls"
+      }
+    }
+  }
+}

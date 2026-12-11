@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Assist Harness",
+        "description": "Ferramentas de histórico, estatísticas, energia e diário para o Assist, com respostas compactas para gastar poucos tokens. Valem para as entidades expostas ao Assist.",
+        "data": {
+          "tools": "Ferramentas"
+        },
+        "data_description": {
+          "tools": "Desligue as que não usa para economizar tokens."
+        },
+        "sections": {
+          "decision_ai": {
+            "name": "IA de decisão (opcional)",
+            "description": "Um modelo barato via AI Task que escolhe as ferramentas e resume resultados grandes. Deixe a entidade vazia para não usar.",
+            "data": {
+              "decision_entity": "Entidade AI Task",
+              "mode": "Modo",
+              "summarize": "Resumir resultados grandes",
+              "disambiguate": "Desambiguar nomes de entidades"
+            },
+            "data_description": {
+              "decision_entity": "Prefira um modelo rápido (ex.: Gemini Flash Lite).",
+              "mode": "Direto: 5 ferramentas. Roteado: só 1 ferramenta para o modelo principal (menos tokens por turno). Ambos: as duas.",
+              "summarize": "No modo roteado, condensa respostas acima do limite antes de voltarem ao modelo principal.",
+              "disambiguate": "Quando um nome bate com várias entidades, a IA escolhe em vez de devolver a lista."
+            }
+          },
+          "advanced": {
+            "name": "Avançado",
+            "data": {
+              "max_rows": "Máximo de linhas por resposta",
+              "decimals": "Casas decimais",
+              "cache_seconds": "Cache de respostas",
+              "summarize_over_tokens": "Resumir acima de (tokens)"
+            },
+            "data_description": {
+              "max_rows": "Acima disso o agrupamento engrossa sozinho (dia → semana → mês).",
+              "cache_seconds": "Perguntas repetidas na conversa não reconsultam o banco. 0 desliga."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "sem_ferramentas": "Escolha ao menos uma ferramenta.",
+      "ia_obrigatoria": "Modo roteado, resumo e desambiguação precisam de uma entidade AI Task."
+    },
+    "abort": {
+      "single_instance_allowed": "Já configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assist Harness",
+        "description": "Ferramentas de histórico, estatísticas, energia e diário para o Assist, com respostas compactas para gastar poucos tokens. Valem para as entidades expostas ao Assist.",
+        "data": {
+          "tools": "Ferramentas"
+        },
+        "data_description": {
+          "tools": "Desligue as que não usa para economizar tokens."
+        },
+        "sections": {
+          "decision_ai": {
+            "name": "IA de decisão (opcional)",
+            "description": "Um modelo barato via AI Task que escolhe as ferramentas e resume resultados grandes. Deixe a entidade vazia para não usar.",
+            "data": {
+              "decision_entity": "Entidade AI Task",
+              "mode": "Modo",
+              "summarize": "Resumir resultados grandes",
+              "disambiguate": "Desambiguar nomes de entidades"
+            },
+            "data_description": {
+              "decision_entity": "Prefira um modelo rápido (ex.: Gemini Flash Lite).",
+              "mode": "Direto: 5 ferramentas. Roteado: só 1 ferramenta para o modelo principal (menos tokens por turno). Ambos: as duas.",
+              "summarize": "No modo roteado, condensa respostas acima do limite antes de voltarem ao modelo principal.",
+              "disambiguate": "Quando um nome bate com várias entidades, a IA escolhe em vez de devolver a lista."
+            }
+          },
+          "advanced": {
+            "name": "Avançado",
+            "data": {
+              "max_rows": "Máximo de linhas por resposta",
+              "decimals": "Casas decimais",
+              "cache_seconds": "Cache de respostas",
+              "summarize_over_tokens": "Resumir acima de (tokens)"
+            },
+            "data_description": {
+              "max_rows": "Acima disso o agrupamento engrossa sozinho (dia → semana → mês).",
+              "cache_seconds": "Perguntas repetidas na conversa não reconsultam o banco. 0 desliga."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "sem_ferramentas": "Escolha ao menos uma ferramenta.",
+      "ia_obrigatoria": "Modo roteado, resumo e desambiguação precisam de uma entidade AI Task."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "direct": "Direto",
+        "routed": "Roteado (IA de decisão)",
+        "both": "Ambos"
+      }
+    },
+    "tools": {
+      "options": {
+        "find": "Buscar entidades",
+        "energy": "Energia (painel)",
+        "stats": "Estatísticas de sensores",
+        "history": "Histórico de estados",
+        "logbook": "Diário"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tool_calls": {
+        "name": "Chamadas de ferramentas"
+      },
+      "tokens_delivered": {
+        "name": "Tokens entregues"
+      },
+      "decision_calls": {
+        "name": "Chamadas à IA de decisão"
+      }
+    }
+  }
+}
