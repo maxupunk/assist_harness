@@ -22,7 +22,7 @@
             },
             "data_description": {
               "decision_entity": "Prefira um modelo rápido (ex.: Gemini Flash Lite).",
-              "mode": "Direto: 5 ferramentas. Roteado: só 1 ferramenta para o modelo principal (menos tokens por turno). Ambos: as duas.",
+              "mode": "Direto: 5 ferramentas (~700 tokens extras em todo turno). Roteado (recomendado com IA de decisão): 1 ferramenta (~100 tokens); a IA barata só é chamada quando a pergunta precisa de histórico. Ambos: as duas formas.",
               "summarize": "No modo roteado, condensa respostas acima do limite antes de voltarem ao modelo principal.",
               "disambiguate": "Quando um nome bate com várias entidades, a IA escolhe em vez de devolver a lista."
             }
@@ -74,7 +74,7 @@
             },
             "data_description": {
               "decision_entity": "Prefira um modelo rápido (ex.: Gemini Flash Lite).",
-              "mode": "Direto: 5 ferramentas. Roteado: só 1 ferramenta para o modelo principal (menos tokens por turno). Ambos: as duas.",
+              "mode": "Direto: 5 ferramentas (~700 tokens extras em todo turno). Roteado (recomendado com IA de decisão): 1 ferramenta (~100 tokens); a IA barata só é chamada quando a pergunta precisa de histórico. Ambos: as duas formas.",
               "summarize": "No modo roteado, condensa respostas acima do limite antes de voltarem ao modelo principal.",
               "disambiguate": "Quando um nome bate com várias entidades, a IA escolhe em vez de devolver a lista."
             }

@@ -156,7 +156,10 @@ async def test_cache_e_sensores_de_metricas(base: HomeAssistant) -> None:
     entrada = base.config_entries.async_entries(DOMAIN)[0]
     diag = await async_get_config_entry_diagnostics(base, entrada)
     assert diag["metrics"]["cache_hits"] == 1 and diag["metrics"]["calls"] == {"find": 2}
-    assert diag["fixed_cost_tokens_estimate"]["direct_schemas"] < 600
+    custos = diag["fixed_cost_tokens_per_turn"]["by_mode"]
+    # o modo roteado custa por turno uma fração do direto
+    assert custos["routed"] * 3 < custos["direct"] < 800
+    assert diag["fixed_cost_tokens_per_turn"]["current"] == custos["direct"]
 
 
 # --- IA de decisão ---------------------------------------------------------

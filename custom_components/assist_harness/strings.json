@@ -22,7 +22,7 @@
             },
             "data_description": {
               "decision_entity": "Prefer a fast model (e.g. Gemini Flash Lite).",
-              "mode": "Direct: 5 tools. Routed: a single tool for the main model (fewer tokens per turn). Both: both.",
+              "mode": "Direct: 5 tools (~700 extra tokens every turn). Routed (recommended with a decision AI): 1 tool (~100 tokens); the cheap AI runs only when a question needs history. Both: both.",
               "summarize": "In routed mode, condenses answers above the limit before returning to the main model.",
               "disambiguate": "When a name matches several entities, the AI picks one instead of returning the list."
             }
@@ -74,7 +74,7 @@
             },
             "data_description": {
               "decision_entity": "Prefer a fast model (e.g. Gemini Flash Lite).",
-              "mode": "Direct: 5 tools. Routed: a single tool for the main model (fewer tokens per turn). Both: both.",
+              "mode": "Direct: 5 tools (~700 extra tokens every turn). Routed (recommended with a decision AI): 1 tool (~100 tokens); the cheap AI runs only when a question needs history. Both: both.",
               "summarize": "In routed mode, condenses answers above the limit before returning to the main model.",
               "disambiguate": "When a name matches several entities, the AI picks one instead of returning the list."
             }

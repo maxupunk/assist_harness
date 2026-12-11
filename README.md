@@ -38,6 +38,15 @@ Escolha qualquer entidade **AI Task**, de preferência um modelo barato e rápid
 | **Resumir resultados grandes** | No modo roteado, respostas acima do limite são condensadas pela IA de decisão, mantendo números e datas. |
 | **Desambiguar** | Quando um nome bate com várias entidades, a IA escolhe em vez de devolver a lista. |
 
+Custo medido no HA real (diagnóstico da integração), em tokens que o harness acrescenta a **todo** turno do modelo principal:
+
+| Modo | Por turno | Quando há pergunta de histórico |
+|---|---|---|
+| Direto | ~700 | só o resultado compacto (~50–150) |
+| Roteado | ~100 | + 1 chamada à IA de decisão (~220 tokens de entrada num modelo barato) |
+
+Use um modelo de **texto** no AI Task: modelos de imagem, como `*-image`, não servem para dados estruturados.
+
 Sem entidade escolhida, tudo funciona no **modo direto**. Se a IA de decisão falhar (cota, rede), a ferramenta devolve um erro curto e a conversa segue.
 
 ## Instalação
